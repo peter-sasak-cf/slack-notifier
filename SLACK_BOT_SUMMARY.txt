@@ -1,0 +1,362 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    SLACK BOT BIDIRECTIONAL - SUMMARY                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📦 VYTVORENÉ SÚBORY
+═══════════════════════════════════════════════════════════════════════════════
+
+CORE KOMPONENTY:
+  ✓ ~/slack-notifier/slack_bot_server.py       - Flask server (events/interactions)
+  ✓ ~/slack-notifier/process_requests.py       - Request processor daemon
+  ✓ ~/slack-notifier/augment_ask.sh            - Bash wrapper pre Augment AI
+
+SETUP A MANAGEMENT:
+  ✓ ~/slack-notifier/setup_bot.sh              - Interaktívny setup wizard
+  ✓ ~/slack-notifier/start_server.sh           - Spustenie serverov
+  ✓ ~/slack-notifier/stop_server.sh            - Zastavenie serverov
+
+DOKUMENTÁCIA:
+  ✓ ~/slack-notifier/BOT_SETUP_GUIDE.md        - Kompletný setup návod
+  ✓ ~/slack-notifier/BOT_USAGE.md              - Návod na používanie
+  ✓ ~/slack-notifier/BOT_EXAMPLES.md           - Praktické príklady
+  ✓ ~/slack-notifier/SLACK_BOT_SUMMARY.txt     - Tento súbor
+
+AUGMENT TASK:
+  ✓ augment/006_slack_bot_bidirectional/README.md    - Task dokumentácia
+  ✓ augment/006_slack_bot_bidirectional/run.sh       - Hlavný spúšťací script
+  ✓ augment/006_slack_bot_bidirectional/report.md    - Finálny report
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 QUICK START
+═══════════════════════════════════════════════════════════════════════════════
+
+1. SETUP (prvý krát):
+   
+   cd ~/slack-notifier
+   ./setup_bot.sh
+   
+   Zadaj:
+   - Bot User OAuth Token (xoxb-...)
+   - Signing Secret
+   - Channel ID
+   - Server Port (default: 8080)
+
+2. SPUSTI NGROK (nový terminál):
+   
+   ngrok http 8080
+   
+   Skopíruj ngrok URL (napr. https://abc123.ngrok.io)
+
+3. NAKONFIGURUJ SLACK APP:
+   
+   Choď na: https://api.slack.com/apps
+   
+   Event Subscriptions:
+   - Request URL: https://YOUR_NGROK_URL/slack/events
+   
+   Interactivity:
+   - Request URL: https://YOUR_NGROK_URL/slack/interactions
+
+4. SPUSTI SERVERY:
+   
+   ~/slack-notifier/start_server.sh
+
+5. TEST:
+   
+   ~/slack-notifier/augment_ask.sh \
+     --question "Funguje to?" \
+     --buttons "Áno,Nie" \
+     --timeout 60
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 POUŽITIE V AUGMENT AI
+═══════════════════════════════════════════════════════════════════════════════
+
+Základný príklad:
+
+  RESPONSE=$(~/slack-notifier/augment_ask.sh \
+    --question "Vytvoriť nový test?" \
+    --buttons "Áno,Nie" \
+    --timeout 300)
+  
+  if [ "$RESPONSE" = "Áno" ]; then
+      echo "Vytváram test..."
+  fi
+
+Výber z možností:
+
+  FILE=$(~/slack-notifier/augment_ask.sh \
+    --question "Ktorý súbor upraviť?" \
+    --buttons "File1.scala,File2.scala,File3.scala")
+  
+  echo "Upravujem: $FILE"
+
+Timeout handling:
+
+  RESPONSE=$(~/slack-notifier/augment_ask.sh \
+    --question "Pokračovať?" \
+    --buttons "Áno,Nie" \
+    --timeout 120)
+  
+  if [ $? -eq 1 ]; then
+      echo "Timeout - používam default"
+      RESPONSE="Nie"
+  fi
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 PRÍKAZY
+═══════════════════════════════════════════════════════════════════════════════
+
+Spustenie:
+  ~/slack-notifier/start_server.sh
+
+Zastavenie:
+  ~/slack-notifier/stop_server.sh
+
+Status:
+  ps aux | grep -E "(slack_bot_server|process_requests)"
+
+Logy:
+  tail -f ~/.slack-bot/logs/server.log
+  tail -f ~/.slack-bot/logs/processor.log
+  tail -f ~/.slack-bot/logs/*.log
+
+Konfigurácia:
+  cat ~/.slack-bot/config.json
+
+Requesty:
+  ls -la ~/.slack-bot/requests/
+  cat ~/.slack-bot/requests/req_*.json
+
+Odpovede:
+  ls -la ~/.slack-bot/responses/
+  cat ~/.slack-bot/responses/req_*.json
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOKUMENTÁCIA
+═══════════════════════════════════════════════════════════════════════════════
+
+Setup návod:
+  ~/slack-notifier/BOT_SETUP_GUIDE.md
+  
+  Kompletný návod krok za krokom:
+  - Vytvorenie Slack App
+  - Konfigurácia permissions
+  - ngrok setup
+  - Testovanie
+
+Používanie:
+  ~/slack-notifier/BOT_USAGE.md
+  
+  Návod na používanie:
+  - Typy otázok
+  - Parametre
+  - Workflow
+  - Best practices
+
+Príklady:
+  ~/slack-notifier/BOT_EXAMPLES.md
+  
+  Praktické príklady:
+  - Základné použitie
+  - Augment AI scenáre
+  - Pokročilé príklady
+  - CI/CD integrácia
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🏗️ ARCHITEKTÚRA
+═══════════════════════════════════════════════════════════════════════════════
+
+  ┌──────────────┐
+  │    Slack     │  Používateľ klikne na tlačidlo
+  │  (tlačidlá)  │
+  └──────┬───────┘
+         │
+         ▼
+  ┌──────────────┐
+  │    ngrok     │  Verejná URL → localhost
+  │   (tunel)    │  https://abc123.ngrok.io
+  └──────┬───────┘
+         │
+         ▼
+  ┌──────────────┐
+  │ Bot Server   │  Flask server (port 8080)
+  │  (Flask)     │  • /slack/events
+  └──────┬───────┘  • /slack/interactions
+         │
+         ▼
+  ┌──────────────┐
+  │  Request/    │  Súborový systém
+  │  Response    │  ~/.slack-bot/
+  │  Queue       │  • requests/
+  └──────┬───────┘  • responses/
+         │
+         ▼
+  ┌──────────────┐
+  │ Augment AI   │  augment_ask.sh
+  │ (polling)    │  Číta odpovede
+  └──────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚙️ KONFIGURÁCIA
+═══════════════════════════════════════════════════════════════════════════════
+
+Config súbor: ~/.slack-bot/config.json
+
+{
+  "bot_token": "xoxb-...",           # Bot User OAuth Token
+  "signing_secret": "...",           # Signing Secret
+  "channel_id": "C123456",           # Channel ID alebo DM ID
+  "server_port": 8080,               # Port pre bot server
+  "request_timeout": 300,            # Default timeout (sekundy)
+  "poll_interval": 1,                # Polling interval (sekundy)
+  "debug": false                     # Debug mode
+}
+
+Adresárová štruktúra:
+
+~/.slack-bot/
+├── config.json          # Konfigurácia (chmod 600)
+├── server.pid           # PID bot servera
+├── processor.pid        # PID request processora
+├── requests/            # Čakajúce requesty (*.json)
+├── responses/           # Prijaté odpovede (*.json)
+└── logs/                # Log súbory
+    ├── server_YYYYMMDD.log
+    └── processor_YYYYMMDD.log
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔒 BEZPEČNOSŤ
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Config súbor má práva 600 (len vlastník môže čítať)
+✓ Signing secret overuje, že requesty sú naozaj zo Slacku
+✓ ngrok URL je dočasná (zmení sa po reštarte)
+⚠ Pre produkciu použiť statickú URL alebo ngrok paid plan
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 ZÁVISLOSTI
+═══════════════════════════════════════════════════════════════════════════════
+
+Python packages:
+  - flask
+  - slack-sdk
+
+Inštalácia:
+  pip3 install --user flask slack-sdk
+
+Externé nástroje:
+  - ngrok (https://ngrok.com/download)
+    Inštalácia: sudo snap install ngrok
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 FEATURES
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Obojsmerná komunikácia Augment AI ↔ Slack
+✓ Interaktívne tlačidlá
+✓ Timeout handling
+✓ Polling pre odpovede
+✓ Logging a debugging
+✓ Jednoduchý setup
+✓ Kompletná dokumentácia
+✓ Príklady použitia
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🐛 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Problem: Bot server sa nespustí
+Solution: 
+  - Skontroluj logy: tail -f ~/.slack-bot/logs/server.log
+  - Skontroluj config: cat ~/.slack-bot/config.json
+  - Skontroluj port: netstat -tulpn | grep 8080
+
+Problem: Slack neposiela eventy
+Solution:
+  - Skontroluj ngrok: curl http://localhost:4040/api/tunnels
+  - Skontroluj Slack App endpoints
+  - Skontroluj logy servera
+
+Problem: Timeout pri každej otázke
+Solution:
+  - Skontroluj či request processor beží
+  - Skontroluj logy: tail -f ~/.slack-bot/logs/processor.log
+  - Skontroluj bot token v config
+
+Problem: Odpoveď sa neuloží
+Solution:
+  - Skontroluj signing secret
+  - Skontroluj logy servera
+  - Skontroluj permissions adresára ~/.slack-bot/responses/
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 SUPPORT
+═══════════════════════════════════════════════════════════════════════════════
+
+Dokumentácia:
+  - ~/slack-notifier/BOT_SETUP_GUIDE.md
+  - ~/slack-notifier/BOT_USAGE.md
+  - ~/slack-notifier/BOT_EXAMPLES.md
+
+Logy:
+  - ~/.slack-bot/logs/server.log
+  - ~/.slack-bot/logs/processor.log
+
+Slack API:
+  - https://api.slack.com/apps
+  - https://api.slack.com/docs
+
+ngrok:
+  - https://ngrok.com/docs
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+Setup:
+  [ ] Vytvorená Slack App
+  [ ] Nakonfigurované permissions (chat:write, chat:write.public, im:write)
+  [ ] Nainštalovaný bot do workspace
+  [ ] Spustený setup_bot.sh
+  [ ] Nainštalované Python závislosti
+  [ ] Nainštalovaný ngrok
+
+Konfigurácia:
+  [ ] Spustený ngrok
+  [ ] Nakonfigurované Event Subscriptions
+  [ ] Nakonfigurovaná Interactivity
+  [ ] Overené endpoints (✅ Verified)
+
+Spustenie:
+  [ ] Spustené servery (start_server.sh)
+  [ ] Kontrolované logy (žiadne chyby)
+  [ ] Otestované (augment_ask.sh)
+  [ ] Funguje odpoveď na Slacku
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 HOTOVO!
+═══════════════════════════════════════════════════════════════════════════════
+
+Slack Bot je pripravený na použitie!
+
+Augment AI teraz môže klásť otázky na Slacku a prijímať odpovede v reálnom čase.
+
+Vytvoril: Augment AI
+Pre: Sasi
+Dátum: 2024-11-05
+
+═══════════════════════════════════════════════════════════════════════════════

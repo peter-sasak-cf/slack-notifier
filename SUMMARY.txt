@@ -1,0 +1,96 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          SLACK NOTIFIER - SÚHRN                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📁 UMIESTNENIE: ~/slack-notifier/
+
+📦 VYTVORENÉ SÚBORY:
+  ✓ slack_notify.py      - Hlavný Python program
+  ✓ augment_notify.sh    - Helper skript pre Augment AI
+  ✓ install.sh           - Inštalačný skript
+  ✓ example_usage.sh     - Príklady použitia
+  ✓ README.md            - Detailná dokumentácia
+  ✓ QUICKSTART.md        - Rýchly návod
+  ✓ SUMMARY.txt          - Tento súhrn
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 PRVÉ KROKY:
+
+1. Získaj Slack Webhook URL:
+   → https://api.slack.com/apps
+   → Create App → Incoming Webhooks → Add to Workspace
+
+2. Spusti setup:
+   ~/slack-notifier/slack_notify.py --setup
+
+3. Testuj:
+   ~/slack-notifier/slack_notify.py "Test správa! 🎉"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 ZÁKLADNÉ POUŽITIE:
+
+# Jednoduchá notifikácia
+~/slack-notifier/slack_notify.py "Úloha dokončená!"
+
+# S titulkom a farbou
+~/slack-notifier/slack_notify.py "Build hotový" --title "CI/CD" --color good
+
+# S dodatočnými informáciami
+~/slack-notifier/slack_notify.py "Deployment dokončený" \
+  --title "Production" \
+  --color good \
+  --field "Verzia" "v2.0.0" \
+  --field "Trvanie" "5m"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🤖 PRE AUGMENT AI:
+
+Keď Augment dokončí úlohu:
+~/slack-notifier/augment_notify.sh completed "Názov úlohy"
+
+Keď začne úlohu:
+~/slack-notifier/augment_notify.sh started "Názov úlohy"
+
+Keď zlyhá:
+~/slack-notifier/augment_notify.sh failed "Názov úlohy" "Popis chyby"
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 VOLITEĽNÉ NASTAVENIA:
+
+Vytvor alias (pridaj do ~/.bashrc):
+  alias slack-notify='~/slack-notifier/slack_notify.py'
+
+Alebo vytvor symlink:
+  sudo ln -s ~/slack-notifier/slack_notify.py /usr/local/bin/slack-notify
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 VLASTNOSTI:
+
+✓ Žiadne externé závislosti (len Python 3 stdlib)
+✓ Jednoduchá konfigurácia
+✓ Farebné notifikácie (good/warning/danger)
+✓ Vlastné polia s informáciami
+✓ Bezpečné uloženie webhook URL (~/.slack-notifier/config.json)
+✓ Použiteľné v bash skriptoch
+✓ Návratový kód pre error handling
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOKUMENTÁCIA:
+
+Rýchly štart:  ~/slack-notifier/QUICKSTART.md
+Plná docs:     ~/slack-notifier/README.md
+Príklady:      ~/slack-notifier/example_usage.sh
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ PROGRAM JE PRIPRAVENÝ NA POUŽITIE!
+
+Začni s: ~/slack-notifier/slack_notify.py --setup
+
+═══════════════════════════════════════════════════════════════════════════════

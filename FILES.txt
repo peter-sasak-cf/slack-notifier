@@ -1,0 +1,102 @@
+SLACK NOTIFIER - PREHĽAD SÚBOROV
+═════════════════════════════════════════════════════════════════
+
+📂 ~/slack-notifier/
+
+HLAVNÉ SÚBORY:
+──────────────────────────────────────────────────────────────────
+📄 slack_notify.py          Hlavný Python program pre Slack notifikácie
+                            - Posiela notifikácie na Slack
+                            - Podporuje titulky, farby, vlastné polia
+                            - Interaktívny setup
+
+📄 augment_notify.sh        Helper skript pre Augment AI
+                            - Zjednodušené funkcie pre AI
+                            - task_completed(), task_failed(), task_started()
+                            - Automaticky pridáva timestamp a používateľa
+
+DOKUMENTÁCIA:
+──────────────────────────────────────────────────────────────────
+📄 QUICKSTART.md            Rýchly návod (3 kroky)
+                            - Ako získať webhook URL
+                            - Ako nakonfigurovať
+                            - Základné príklady
+
+📄 README.md                Kompletná dokumentácia
+                            - Detailné inštrukcie
+                            - Všetky možnosti použitia
+                            - Riešenie problémov
+                            - Príklady pre rôzne scenáre
+
+📄 SUMMARY.txt              Prehľadný súhrn
+                            - Rýchly prehľad funkcií
+                            - Základné príkazy
+                            - Vlastnosti programu
+
+📄 FILES.txt                Tento súbor - prehľad všetkých súborov
+
+POMOCNÉ SKRIPTY:
+──────────────────────────────────────────────────────────────────
+📄 install.sh               Inštalačný skript
+                            - Kontroluje Python
+                            - Nastavuje práva
+                            - Ponúka vytvorenie aliasu
+
+📄 example_usage.sh         Príklady použitia
+                            - Spustiteľné príklady
+                            - Rôzne scenáre použitia
+
+📄 demo.sh                  Demo prezentácia
+                            - Ukazuje všetky možnosti
+                            - Neposiela skutočné notifikácie
+                            - Dobrý na oboznámenie sa
+
+KONFIGURÁCIA (vytvorí sa pri setup):
+──────────────────────────────────────────────────────────────────
+📄 ~/.slack-notifier/config.json    Konfiguračný súbor
+                                    - Obsahuje webhook URL
+                                    - Automaticky vytvorený pri setup
+                                    - Práva 600 (len vlastník)
+
+═════════════════════════════════════════════════════════════════
+
+POUŽITIE SÚBOROV:
+
+1. PRVÉ SPUSTENIE:
+   ~/slack-notifier/slack_notify.py --setup
+
+2. TESTOVANIE:
+   ~/slack-notifier/slack_notify.py "Test správa"
+
+3. DEMO (bez posielania):
+   ~/slack-notifier/demo.sh
+
+4. PRÍKLADY:
+   ~/slack-notifier/example_usage.sh
+
+5. INŠTALÁCIA ALIASU:
+   ~/slack-notifier/install.sh
+
+6. AUGMENT AI NOTIFIKÁCIA:
+   ~/slack-notifier/augment_notify.sh completed "Názov úlohy"
+
+═════════════════════════════════════════════════════════════════
+
+DOKUMENTÁCIA - ČO ČÍTAŤ KEDY:
+
+🚀 Chcem rýchlo začať:
+   → QUICKSTART.md
+
+📚 Chcem vedieť všetko:
+   → README.md
+
+💡 Chcem vidieť príklady:
+   → demo.sh alebo example_usage.sh
+
+🔍 Chcem prehľad:
+   → SUMMARY.txt
+
+📁 Chcem vedieť čo je kde:
+   → FILES.txt (tento súbor)
+
+═════════════════════════════════════════════════════════════════
